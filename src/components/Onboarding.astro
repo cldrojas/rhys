@@ -1,0 +1,39 @@
+---
+import { onboardingStep } from '@stores/onboarding.ts'
+const { title, text, button } = onboardingStep.get()
+---
+
+<main
+  class="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-100"
+>
+  <div class="bg-white p-8 rounded shadow-md w-full max-w-md text-center">
+    <h3 class="text-2xl font-bold mb-4">{title}</h3>
+    <p class="mb-6 text-gray-700">{text}</p>
+    <button
+      class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+    >
+      {button}
+    </button>
+  </div>
+</main>
+<script>
+  import {
+    onboardingStep,
+    nextStep,
+    onboardingCompleted
+  } from '../stores/onboarding'
+  const $title = document.querySelector('h3') as HTMLHeadingElement
+  const $text = document.querySelector('p') as HTMLParagraphElement
+  const $button = document.querySelector('button') as HTMLButtonElement
+
+  onboardingStep.subscribe(({ title, text, button }) => {
+    $title.textContent = `Current Step: ${title}`
+    $text.textContent = text
+    $button.textContent = button
+  })
+
+  $button.addEventListener('click', () => {
+    if (onboardingCompleted.get()) return
+    nextStep()
+  })
+</script>
